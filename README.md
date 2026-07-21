@@ -81,7 +81,7 @@ Paste a sample of your recommender's output here as a text block so a reader can
 Loaded 20 songs.
 
 ==================================================
-  TOP RECOMMENDATIONS
+  TOP RECOMMENDATIONS (user)
 ==================================================
 
 #1  Sunrise City - Neon Echo
@@ -112,6 +112,117 @@ Loaded 20 songs.
     Score: 1.90
     Why:
       - Energy matches + 0.95pts
+
+==================================================
+```
+
+Loaded 20 songs.
+
+```
+==================================================
+  TOP RECOMMENDATIONS (workout)
+==================================================
+
+#1  Iron Verdict - Blacksteel
+    Score: 4.94
+    Why:
+      - Genre Matches: +2.0pts
+      - Mood match: +1.0pts
+      - Energy matches + 0.97pts
+
+#2  Neon Horizon - Pulse Theory
+    Score: 2.00
+    Why:
+      - Energy matches + 1.00pts
+
+#3  Gym Hero - Max Pulse
+    Score: 1.96
+    Why:
+      - Energy matches + 0.98pts
+
+#4  Storm Runner - Voltline
+    Score: 1.92
+    Why:
+      - Energy matches + 0.96pts
+
+#5  Concrete Verses - MC Grid
+    Score: 1.80
+    Why:
+      - Energy matches + 0.90pts
+
+==================================================
+```
+
+```
+Loaded 20 songs.
+
+==================================================
+  TOP RECOMMENDATIONS (study)
+==================================================
+
+#1  Focus Flow - LoRoom
+    Score: 5.00
+    Why:
+      - Genre Matches: +2.0pts
+      - Mood match: +1.0pts
+      - Energy matches + 1.00pts
+
+#2  Midnight Coding - LoRoom
+    Score: 3.96
+    Why:
+      - Genre Matches: +2.0pts
+      - Energy matches + 0.98pts
+
+#3  Library Rain - Paper Lanterns
+    Score: 3.90
+    Why:
+      - Genre Matches: +2.0pts
+      - Energy matches + 0.95pts
+
+#4  Twelve Bar Blues - Delta Ash
+    Score: 2.00
+    Why:
+      - Energy matches + 1.00pts
+
+#5  Coffee Shop Stories - Slow Stereo
+    Score: 1.94
+    Why:
+      - Energy matches + 0.97pts
+
+==================================================
+```
+
+```
+==================================================
+  TOP RECOMMENDATIONS (night drive)
+==================================================
+
+#1  Night Drive Loop - Neon Echo
+    Score: 4.90
+    Why:
+      - Genre Matches: +2.0pts
+      - Mood match: +1.0pts
+      - Energy matches + 0.95pts
+
+#2  Rooftop Lights - Indigo Parade
+    Score: 1.88
+    Why:
+      - Energy matches + 0.94pts
+
+#3  Island Sunlight - Roots Tide
+    Score: 1.80
+    Why:
+      - Energy matches + 0.90pts
+
+#4  Groove Machine - Funk Assembly
+    Score: 1.80
+    Why:
+      - Energy matches + 0.90pts
+
+#5  Sunrise City - Neon Echo
+    Score: 1.76
+    Why:
+      - Energy matches + 0.88pts
 
 ==================================================
 ```
@@ -154,3 +265,7 @@ Write 1 to 2 paragraphs here about what you learned:
 
 - about how recommenders turn data into predictions
 - about where bias or unfairness could show up in systems like this
+
+Building this recommender showed me that turning data into predictions is less mysterious than it seems: every song is just a row of features — genre, mood, energy — and the system predicts what you'll like by scoring how closely each song matches a profile of your preferences, then ranking the results. The "prediction" is really a similarity measurement plus a sort. What matters most is which features you choose to compare and how much weight you give each one, because those decisions quietly determine the entire outcome.
+
+I also learned how easily bias and unfairness can slip into a system like this without anyone intending it. Because my model matches genre exactly and weights it most heavily, it rewards listeners with a single, mainstream taste and underserves anyone whose favorite genre has only one or two songs in the catalog. Similarly to AI, the recommender is only as accurate as the data that it is fed.

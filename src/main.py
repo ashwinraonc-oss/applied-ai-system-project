@@ -19,7 +19,19 @@ def main() -> None:
     # Starter example profile
     user_prefs = {"favorite_genre": "pop", "favorite_mood": "happy", "target_energy": 0.8}
 
-    recommendations = recommend_songs(user_prefs, songs, k=5)
+    # Study session: calm, low-energy lofi
+    study_prefs = {"favorite_genre": "lofi", "favorite_mood": "focused", "target_energy": 0.4}
+
+    # Workout: high-energy, aggressive metal
+    workout_prefs = {"favorite_genre": "metal", "favorite_mood": "aggressive", "target_energy": 0.95}
+
+    # Late-night drive: moody, mid-energy synthwave
+    night_drive_prefs = {"favorite_genre": "synthwave", "favorite_mood": "moody", "target_energy": 0.7}
+
+    # Swap this variable to try a different profile:
+    # user_prefs / study_prefs / workout_prefs / night_drive_prefs
+
+    recommendations = recommend_songs(night_drive_prefs, songs, k=5)
 
     print("\n" + "=" * 50)
     print("  TOP RECOMMENDATIONS")
