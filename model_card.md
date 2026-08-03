@@ -2,141 +2,41 @@
 
 ## 1. Model Name
 
-Give your model a short, descriptive name.  
-Sound Ghost
+Music Matcher
+
+## 2. How the Model Works
+
+The system takes a user request, processes it through an AI path with fallbacks, and prints ranked recommendations — with humans and tests checking the results. The user types a vibe or presses Enter. A typed description sends a Groq agent (compound-mini) to search the web for real songs; a blank input falls back to ranking the local songs.csv catalog with the AI recommender, which itself falls back to the rule-based scorer if the AI is unavailable. Then, the top 5 songs are output with an explanation for each choice.
+Setup Instructions: Step-by-step directions to run your code.
 
 ---
 
-## 2. Intended Use
+## 3. Limitations and Bias
 
-Describe what your recommender is designed to do and who it is for.
+The Limitations for this recommender lie in the AI itself. Right now, I have a confidence score that comes with each music recommendation. However, Groq determines that score istelf, meaning it is a measure of how confident it is in itself. Historically, AI is more confident in itself than it should be. Therefore, it is important to analyze the confidence scores yourself and be aware that they may not be entirely accurate.
 
-Prompts:
+Additionally, there is a bias in Western, English language, and mainstream artists since that same bias exists in the web search that Groq is doing. You are not likely to find music recs outside of these categories.
 
-- What kind of recommendations does it generate
-  The user describes their taste as a small profile — a favorite genre, a favorite mood, and a target energy level (from calm to intense). Sound Ghost compares every song in the catalog against that profile, gives each song a match score, and presents the top few as its recommendations
-- What assumptions does it make about the user
-  It assumes that the user preferences dictionary creates an accurate picture of what a listener is looking for.
-- Is this for real users or classroom exploration
-  Its purpose is to demonstrate and reason about how a recommendation engine scores and ranks items — and where such systems can develop biases — rather than to serve listeners at scale
+## 4. Possible Misuse
+
+The main danger of using a recommender like this is prompt injection via web content. Because it reads live web pages, a malicious page could contain hidden instructions that manipulate the model's output and causes it to open malicious links. The system trusts whatever the search returns.
 
 ---
 
-## 3. How the Model Works
+## 5. Surprises
 
-Explain your scoring approach in simple language.
+The biggest surprise was that the larger, more capable Groq model was the one that failed. The compound model used multiple web searches, so I expected it to be more robust and accurate. However, what resulted was that the code could not even run because there was too much information to process.
 
-Prompts:
+## 6. AI Collaboration
 
-- What features of each song are used (genre, energy, mood, etc.)
-  Genre, Mood, and energy
-- What user preferences are considered
-  A user's favorite genre, their favorite mood, and a target energy level they're in the mood for
-- How does the model turn those into a score
-  For each Genre and Mood match, a specific number of points is awarded. Then the closer the energy is between the user's preference and the song, the more points are awarded. All of these points are added up.
-- What changes did you make from the starter logic
-  The starter version didn't actually recommend anything. it just handed back the first few songs in the catalog, in whatever order they happened to appear. I replaced that with a real scoring system
+One instance where AI was helpful in this project was when it suggested that I use a fallback plan if the AI recommender fails. As a result, I implemented the original project as a sort of output when the main function fails. So if you just click enter without typing in a prompt, you will see music recommendations based on the local catalog that was created in the original project.
 
-Avoid code here. Pretend you are explaining the idea to a friend who does not program.
+One instance where AI was not helpful was when it recommended which AI's to use. Had I just used GroqAI mini initially, I would have saved a lot of time. However, the AI put me through a guantlet of recommendations where I had to test each one manually just to realize that most of them require paid subscriptions.
 
----
+## 7. Reflection
 
-## 4. Data
+I built the project this way because the original project was interesting and useful as a learning device, but fell short when actually recommending music to the user. Instead of recommending music that doesnt exist to a user preference dictionary that is a pain to set up, I opted to create a real music recommender with a more inuitive and accessible prompting tool. Now, the user can type whatever they want and get real songs that they can listen to in real life.
 
-Describe the dataset the model uses.
+The logisitics of implementing AI were more difficult than I thought. Initially, I chose Claude to use as the AI, however, there was not free version I could find that someone could reproduce without paying. Then, I chose Google Gemeni since the internet told me it was free. However, once implemented, the found that all of my API keys had a limit of 0 for some reason. Then, finally, I landed on GroqAI, which is completely free and works well enough. However, when I first implemented it, the model it was running was too large and would come back with an timout error when it looked up information on the web. Then, I switched to the GroqAI mini model, which is the one currently being used. I learned that AI can create a much more nuanced scoring system for music recommendation. In the original project, the scoring system is simple and easy to understand, but not nuanced enough for real music recommendations. With AI, there are countless criteria that is taken into account that allow for a much more accurate list of recommendations.
 
-Prompts:
-
-- How many songs are in the catalog
-  20
-- What genres or moods are represented
-  pop, indie pop, lofi, rock, metal, ambient, jazz, blues, classical, synthwave, EDM, hip hop, reggae, country, funk, R&B, and folk
-- Did you add or remove data
-  I added 10 songs to the list to represent a wider breadth of genres.
-- Are there parts of musical taste missing in the dataset
-  Yes, subgenres are missing. Additionally, there are only 17 genres and 20 songs meaning each genre gtes about 1 song.
-
----
-
-## 5. Strengths
-
-Where does your system seem to work well
-
-Prompts:
-
-- User types for which it gives reasonable results
-  The recommender works best for listeners with a clear, mainstream genre preference that the catalog actually covers
-- Any patterns you think your scoring captures correctly
-  The model reliably rewards songs that hit multiple criteria at once. A song that matches the listener's genre and sits close to their target energy will always stand out.
-- Cases where the recommendations matched your intuition
-  For the pop / happy / high-energy profile, Sunrise City came out on top as a bright, upbeat, high-energy pop track.
-
-For the workout profile (metal / aggressive / 0.95), the top pick was Iron Verdict by Blacksteel, which matched all three criteria
-
----
-
-## 6. Limitations and Bias
-
-Where the system struggles or behaves unfairly.
-
-Prompts:
-
-- Features it does not consider
-  My recommender does not consider any subgenres, such as Indie Pop or Synthwave Pop. These genres would be considered completely different genres than Pop when, in reality, they are similar. The scoring system would not reflect that.
-- Genres or moods that are underrepresented
-  There are plenty of genres that are not inlcuded in the Songs list. No subgenres are inlcuded as well, making the recommender only accurate for broad strokes.
-- Cases where the system overfits to one preference
-  Genre is weighted heavier than all other criteria. If a user likes a genre but feels more attached to the mood of a song, the recommender would not reflect that.
-- Ways the scoring might unintentionally favor some users
-  The Genre scoring system would benefit users who have a more uniform music preference. If they only like pop songs, the recommender will be more accurate than if they liked Pop, Reggae, Rock, etc.
-
----
-
-## 7. Evaluation
-
-How you checked whether the recommender behaved as expected.
-
-Prompts:
-
-- Which user profiles you tested
-  I tested the Night Drive Prefs
-- What you looked for in the recommendations
-  I looked for the score that each song had as well as what the difference between the scores of each song were for a given user preference.
-- What surprised you
-  I was surprised that removing all points for Mood matches did not change the ranking much at all.
-- Any simple tests or comparisons you ran
-  I removed all points awarded for a Mood match, and I found that there was little to no change in the song rankings or recommendations. I suspect this is because the top 5 songs recommended have multiple criteria that fit the user preferences, so the ones at the top stand out among the entire list. Removing any one of those criteria will not drastically change the rankings.
-
-No need for numeric metrics unless you created some.
-
----
-
-## 8. Future Work
-
-Ideas for how you would improve the model next.
-
-Prompts:
-
-- Additional features or preferences
-  bring in the attributes already sitting unused in the catalog — acousticness, danceability, tempo, and valence — so a listener could ask for, say, "acoustic and mellow" or "danceable" and have that actually shape the results
-- Better ways to explain recommendations
-  Phrasing them as sentences ("Recommended because it's an upbeat pop track with the high energy you wanted") instead of short blurbs.
-- Improving diversity among the top results
-  Because the list is ranked purely by score, a user can get five very similar songs and never see anything outside their stated genre. There could be a slot that gives a recommendation from another genre.
-- Handling more complex user tastes
-  Let users express multiple favorites and add a genre-similarity map so related styles like pop and indie pop award partial credit instead of nothing
-
----
-
-## 9. Personal Reflection
-
-A few sentences about your experience.
-
-Prompts:
-
-- What you learned about recommender systems
-  I learned the specific ways that a music recommender like spotify decides which songs to recommend to users.
-- Something unexpected or interesting you discovered
-  The most surprising thing was that when I turned off the points for mood matches, the recommendations barely changed. I expected removing a whole criterion to shake up the list, but the top songs stayed on top
-- How this changed the way you think about music recommendation apps
-  It made me realize that the apps I use are constantly making invisible decisions about what to show me, and that those decisions feed me more of what I already like and rarely anything new
+Overall, with each one of these projects, I realize more and more how useful AI can be when used properly. This project is a perfect representation of the sheer difference in an AI based project versus a non AI based project. When comparing the results of the AI recommender vs the Manual Recommender, it is abundantly clear how much more robust and accurate the AI recommender is, even with its biases and issues.
