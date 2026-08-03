@@ -23,6 +23,8 @@ The system takes a user request, processes it through an AI path with fallbacks,
    cd applied-ai-system-final
    ```
 
+````
+
 2. **Create and activate a virtual environment:**
 
    ```bash
@@ -72,11 +74,13 @@ The system takes a user request, processes it through an AI path with fallbacks,
    pytest
    ```
 
+
 ## Sample Interactions
 
 **Input:** `Intense Pop songs`
 
 ```
+
 ==================================================
 TOP RECOMMENDATIONS
 ==================================================
@@ -97,11 +101,13 @@ Why: A dramatic pop ballad with powerful vocal harmonies and a soaring climax th
 Why: An upbeat, high‑tempo pop classic that bursts with exuberant vocals and infectious, intense energy.
 
 ==================================================
+
 ```
 
 **Input:** `Evil songs`
 
 ```
+
 ==================================================
 TOP RECOMMENDATIONS
 ==================================================
@@ -122,6 +128,7 @@ Why: A moody indie track that drifts through dark, haunting melodies.
 Why: A hard‑rock anthem that rings like a warning from the underworld.
 
 ==================================================
+
 ```
 
 ## Design Decisions
@@ -135,3 +142,5 @@ The logisitics of implementing AI were more difficult than I thought. Initially,
 ## Reflection
 
 The graded responsible-AI reflection — how I collaborated with AI, one helpful and one flawed AI suggestion, and the system's limitations — is in [model_card.md](model_card.md)
+```
+````
