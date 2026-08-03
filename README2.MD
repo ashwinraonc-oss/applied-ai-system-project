@@ -43,7 +43,6 @@ The system takes a user request, processes it through an AI path with fallbacks,
    ```
 
 4. **Get a free Groq API key** (needed for the AI features — real-music web search and AI scoring):
-
    - Sign in at [console.groq.com](https://console.groq.com) (no credit card required).
    - Go to **API Keys → Create API Key** and copy it (it starts with `gsk_`).
    - Set it as an environment variable in the terminal you'll run from:
@@ -135,4 +134,4 @@ The logisitics of implementing AI were more difficult than I thought. Initially,
 
 ## Reflection
 
-The graded responsible-AI reflection — how I collaborated with AI, one helpful and one flawed AI suggestion, and the system's limitations — is in [model_card.md](model_card.md).
+The graded responsible-AI reflection — how I collaborated with AI, one helpful and one flawed AI suggestion, and the system's limitations — is in [model_card.md](model_card.md)
